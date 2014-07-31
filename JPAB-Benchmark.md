@@ -44,6 +44,10 @@ Comparison is AIROMEM/MYSQL
 |	UPDATE	|	112.5349315	|	45536.27554	|	404.6412516	|
 |	REMOVE	|	107.7230397	|	2666.627712	|	24.75447889	|
 
+# Summary
+Measurements show mostly that traditional benchmarks do not make a sense for airomem.
+Speed is  between  3.5 times (worst case were there was 5k batch at mysql part) to 1400 times faster.
+But:
 
 Initially I was getting strange results while measuring Airomem - because the system runs in loop every operation (like randomized query) for 30 seconds and counts successfull actions.
 Counter is *int* - wih airomem speed it meant int overflows :-).
