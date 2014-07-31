@@ -1,9 +1,30 @@
-Benchmark.
+# Benchmark code
 I've used [jpab](http://www.jpab.org/) project.
 
+# Hardware
+Computer used is 
+intel i7 PC (3770, 3.4 Ghz), Windows 8, 8 GB RAM
 
+mysql version 5.6 (installed not tuned)
+hibernate: 4.3.5
 
-|  Operation    |  MYSQL+HIBERNATE | AIROMEM | COMPARISON |
+# Changes to tests
+JPAB runs few tests - I've selected one - were database index is used (to perform LIKE Query).
+(IndexTest from JPAB). (Other tests would be to unfair for mysql/hibernate).
+
+JPAB for Airomem was adopted as  little as possible(Airomem is not JPA provider so I could not simply 
+copy airomem libs in it).
+
+#Results table
+There were three  runs made with random operations  (  
+5 threads- 5 operation batch, 
+5 threads- 5000 operation batch, 
+1 thread- 5 operation batch (for airomem batch size does not make difference (yet)).
+
+Second and this column show operations per second.
+Comparison is AIROMEM/MYSQL
+
+|  Operation    |  MYSQL+HIBERNATE (op/s) | AIROMEM (op/s) | COMPARISON |
 |----|----|----|----|
 |	PERSIST	|	285.3280554	|	27526.11948	|	96.47182936	|
 |	RETRIEVE	|	34995.8475	|	15,979,925.25	|	456.6234679	|
@@ -22,3 +43,11 @@ I've used [jpab](http://www.jpab.org/) project.
 |	QUERY	|	1613.542369	|	1881612.139	|	1166.137422	|
 |	UPDATE	|	112.5349315	|	45536.27554	|	404.6412516	|
 |	REMOVE	|	107.7230397	|	2666.627712	|	24.75447889	|
+
+
+Initially I was getting strange results while measuring Airomem - because the system runs in loop every operation (like randomized query) for 30 seconds and counts successfull actions.
+Counter is *int* - wih airomem speed it meant int overflows :-).
+So I had also to limit maximum actions for airomem.
+
+
+In one test operation count on airomem is 0 ... because it was so fast that in  so called warmup time (see jpab code - int range was already exceeeded....).
