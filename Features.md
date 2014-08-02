@@ -4,6 +4,8 @@
 * Sequence
 * Kryo serializations
 * Lambdas for query and commands
+* SafeQuery
+* CommandWithQuery
 
 #In progress
 * Safe build
