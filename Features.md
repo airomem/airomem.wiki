@@ -8,8 +8,12 @@
 #In progress
 * Safe build
 
+
 #Planned
 * SimpleSystem
+* Batch Update
+* Replication
+* ImmutableSystem
 
 
 #Maybe in the future
