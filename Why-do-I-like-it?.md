@@ -16,6 +16,16 @@ In order to make systems  efficient I've learned:
 And there are lot of other things that are to learn , use and see how they affect system.
 (In typical ORM based system, no matter how bad implementation of list is chosen typically id does not make any difference).
 
+# New paradigm
+Using system without thinking of operations like LOAD, UPDATE, BEGIN, COMMIT - is quite refreshing.
+There are no such operations needed.
+
+# Command pattern
+Once masterized brings quite new oportunities (like easier undo), efficient clustering, client state synchronization.
+
+
+
+
 
 
 
