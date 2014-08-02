@@ -6,7 +6,7 @@ Beacuse it is DB that has all the fun - and java system is well,  mostly middlem
 
 With recent growing trend of doing rich web clients in JavaScript (AngularJS (I do like it))... there is not much left for Java guys (setters to getters, getter to setters....  how boring can that be (even with DDD)?).
 
-# Even more Java -learning is FUN
+# Even more Java - learning is FUN
 In order to make systems  efficient I've learned:
 * java.util.concurrent
 * streams
