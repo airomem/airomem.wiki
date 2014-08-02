@@ -15,6 +15,7 @@
 * SimpleSystem
 * Batch Update
 * Replication
+* Airomem-direct
 
 
 
