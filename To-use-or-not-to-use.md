@@ -1,11 +1,11 @@
-#When not to use prevayler?
+#When not to use prevalance?
 - When data volume is expected to be far bigger than 30GB.
 - When there are expectations to generate ad hoc reports from database (especially when in SQL).
 - When team is unexperienced in Java. Especially does not want to hear about _synchronized_ keyword.
 
 Industry that should avoid prevayler: Probably banking.
 
-#When to use prevayler/airomem
+#When to use prevalance/airomem
 - Data volume is expected to be < 10 GB,
 - Performance, responsiveness of application is important,
 - Team loves Java ad is experienced in it,
