@@ -23,8 +23,9 @@ Using system without thinking of operations like LOAD, UPDATE, BEGIN, COMMIT - i
 # Command pattern
 Once masterized brings quite new oportunities (like easier undo), efficient clustering, client state synchronization.
 
+# What I do not like
 
-
+Serialization. It is very interesting and powerful - but I wish there was something better (faster, smarter).
 
 
 
