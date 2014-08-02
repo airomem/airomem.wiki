@@ -10,7 +10,7 @@ With recent growing trend of doing rich web clients in JavaScript (AngularJS (I 
 In order to make systems  efficient I've learned:
 * java.util.concurrent
 * streams
-* *synchronized*
+* **synchronized**
  This stuff is crazy and powerful.
 
 And there are lot of things that are to learn.
