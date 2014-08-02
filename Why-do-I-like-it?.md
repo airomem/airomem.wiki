@@ -4,7 +4,7 @@ I like java and jvm, programming (functional, object oriented etc.).
 I hate looking how java power is wasted in typicall JEE system.
 Beacuse it is DB that has all the fun - and java system is well,  mostly middleman between GUI and DB (SQL or NoSQL).
 
-With recent growing trend of doing rich web clients in JavaScript (AngularJS (I do like it))... there is not much left for Java guys (setters to getters, getter to setters....  how boring can that be (even with DDD)?).
+With recent growing trend of doing rich web clients in JavaScript (AngularJS (I do like it))... there is not much left for Java guys (setters to getters, getter to setters....  how boring can that be?).
 
 # Even more Java - learning is FUN
 In order to make systems  efficient I've learned:
