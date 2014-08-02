@@ -13,7 +13,8 @@ In order to make systems  efficient I've learned:
 * **synchronized**
  This stuff is crazy and powerful.
 
-And there are lot of things that are to learn.
+And there are lot of other things that are to learn , use and see how they affect system.
+
 
 
 
