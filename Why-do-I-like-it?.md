@@ -14,6 +14,7 @@ In order to make systems  efficient I've learned:
  This stuff is crazy and powerful.
 
 And there are lot of other things that are to learn , use and see how they affect system.
+(In typical ORM based system, no matter how bad implementation of list is chosen typically id does not make any difference).
 
 
 
