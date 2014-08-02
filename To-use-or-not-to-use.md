@@ -1,7 +1,6 @@
-
 #When not to use prevayler?
 - When data volume is expected to be far bigger than 30GB.
-- When there are expectations to generate ad hoc reports from database.
+- When there are expectations to generate ad hoc reports from database (especially when in SQL).
 - When team is unexperienced in Java. Especially does not want to hear about _synchronized_ keyword.
 
 Industry that should avoid prevayler: Probably banking.
