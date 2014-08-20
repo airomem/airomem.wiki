@@ -9,13 +9,13 @@
 
 #In progress
 * Safe build
-
+* Airomem-direct - invisible persistence
 
 #Planned
 * SimpleSystem
 * Batch Update
 * Replication
-* Airomem-direct
+
 
 
 
