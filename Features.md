@@ -6,15 +6,17 @@
 * Lambdas for query and commands
 * SafeQuery
 * CommandWithQuery
+* SimpleSystem
 
 #In progress
 * Safe build
 * Airomem-direct - invisible persistence
 
 #Planned
-* SimpleSystem
+* Data browser
 * Batch Update
 * Replication
+
 
 
 
