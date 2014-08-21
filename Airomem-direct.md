@@ -17,4 +17,6 @@ Mark a bean (like WebService ) with **@Persistent** annotation and point out whi
 (like  Bank) is 'the One to be stored'.
 Now each time somthing is done with bank object will be 'preserved'.
 
+# More
+Go to [Bank sample application](https://github.com/jarekratajski/airomem/tree/master/airomem-direct-banksample) to see how simple it can be.
 
