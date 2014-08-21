@@ -9,14 +9,10 @@ public class BankResource {
 
     @PersistentObject
     private Bank bank;
-    
-    @PUT
-    @Path("/account")
-    @Produces(MediaType.APPLICATION_JSON)
-    public AccountDto putAccount() {
-        return Politician.beatAroundTheBush(()
-                -> accountAdapter.marshal(this.bank.registerNewAccount(BigDecimal.ZERO)));
-
     }
 `
+Yes - this is as much as You have to do in CODE.
+Mark a bean (like WebService ) with **@Persistent** annotation and point out which of the objects
+(like  Bank) is 'the One'.
+
 
