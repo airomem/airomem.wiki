@@ -5,12 +5,12 @@ Just write a system as it was in the RAM - manipulate objects - and the storeg w
 
 # Sample
 `@Persistent`
-`public class BankResource {
+`public class BankResource {`
 
-    @PersistentObject
-    private Bank bank;
-    }
-`
+`    @PersistentObject`
+`    private Bank bank;`
+`    }`
+
 
 Yes - this is as much as You have to do in CODE.
 Mark a bean (like WebService ) with **@Persistent** annotation and point out which of the objects
