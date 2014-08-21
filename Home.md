@@ -1,7 +1,7 @@
 # Welcome
 Airomem is Java persistence framework based on Prevayler. The most important features are:
 
--speed,
+- speed,
 - simplicity.
 This is achieved because there is no Database. There is only persistence.
 
