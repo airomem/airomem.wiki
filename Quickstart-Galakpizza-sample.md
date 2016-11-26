@@ -10,6 +10,9 @@ Create some kind of root object (Root Agregate) that contains a state of your sy
 https://github.com/airomem/galakpizza/blob/quickie/galakpizza_n/src/main/java/galakpizza/GalakPizzaCore.java
 
 In this case it would start like this:
+`
+   elo kodu
+`
 `    public class GalakPizzaCore implements GalakPizzaService, Serializable {
       private static final long serialVersionUID = 1L;
       private final HashMap<String, PlanetOrders> orders = new HashMap<>();
