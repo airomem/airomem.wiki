@@ -24,29 +24,32 @@ Implement business methods.
 In sample there were defined in interface:
 `
 
-public interface GalakPizzaService  {
-    void placeOrder(String planet, Variant variant, Size size);
+    public interface GalakPizzaService  {
+     void placeOrder(String planet, Variant variant, Size size);
 
-    List<Order> takeOrdersFromBestPlanet();
+     List<Order> takeOrdersFromBestPlanet();
 
-    long countStandingOrders();
+     long countStandingOrders();
 
-    Collection<PlanetSummary> getPlanetsSummary();
+     Collection<PlanetSummary> getPlanetsSummary();
 }
 `
 
 For instance **placeOrder **is implemented in GalakPizzaCore like this:
 `
-  final Order order = new Order(planet, variant, size);
+    public void placeOrder(String planet, Variant variant, Size size) {
+        final Order order = new Order(planet, variant, size);
         assignOrderToPlanet(order);
         ordersTotal.incrementAndGet();
+    }
+
 `
 
 # Step 3  make it persistent
 There are  various possibilities - but one is simple wrap GalakPizzaCore.
 Let's implement it one again - in new class:
 `
-public class GalakPizza implements GalakPizzaService {
+    public class GalakPizza implements GalakPizzaService {
     final Persistent<GalakPizzaCore> controller;
 
     final Path storeFolder = Paths.get("pizzaStore");
@@ -61,7 +64,7 @@ As  you see we have selected a folder which will contain stored events.
 Right now we should think which method of the domain is "event" that changes the state (and should be persisted).
 We have two:
 `
-public List<Order> takeOrdersFromBestPlanet() {
+    public List<Order> takeOrdersFromBestPlanet() {
         return controller.executeAndQuery(core -> core.takeOrdersFromBestPlanet());
     }
 
