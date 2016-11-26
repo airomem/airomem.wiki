@@ -23,6 +23,7 @@ The most important field is **orders** HashMap which contains orders for each pl
 Implement business methods.
 In sample there were defined in interface:
 `
+
 public interface GalakPizzaService  {
     void placeOrder(String planet, Variant variant, Size size);
 
