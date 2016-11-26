@@ -11,10 +11,10 @@ https://github.com/airomem/galakpizza/blob/quickie/galakpizza_n/src/main/java/ga
 
 In this case it ould start like this:
 `
-public class GalakPizzaCore implements GalakPizzaService, Serializable {
-    private static final long serialVersionUID = 1L;
-    private final HashMap<String, PlanetOrders> orders = new HashMap<>();
-    private AtomicLong ordersTotal = new AtomicLong(0);
+    public class GalakPizzaCore implements GalakPizzaService, Serializable {
+     private static final long serialVersionUID = 1L;
+     private final HashMap<String, PlanetOrders> orders = new HashMap<>();
+     private AtomicLong ordersTotal = new AtomicLong(0);
 `
 
 The most important field is **orders** HashMap which contains orders for each planet.
