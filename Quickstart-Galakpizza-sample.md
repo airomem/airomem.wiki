@@ -30,8 +30,7 @@ In sample there were defined in interface:
      List<Order> takeOrdersFromBestPlanet();
 
      long countStandingOrders();
-
-     Collection<PlanetSummary> getPlanetsSummary();
+    
 }
 `
 
@@ -78,10 +77,7 @@ And which is a simple query:
         return controller.query(c -> c.countStandingOrders());
     }
 
- 
-    public Collection<PlanetSummary> getPlanetsSummary() {
-        return controller.query(c -> c.getPlanetsSummary());
-    }
+  
 `
 
 
@@ -96,7 +92,8 @@ Whenever you restart the system all methods that go through controller.execute o
 * make Root object serializable - als do not forget putting  private static final long serialVersionUID = 1L; //it helps
 * execute (() -> ... ) it looks great with lambdas - but just before going to production replace it with full classes  (lambda serialization in java is a toy not a solution)
 * execute methods are called sequentially (one at a time) - so you do not need synchronization there (hashmap is not synchronized)
-* query methods are called concurrently  (and with execute) - so you have to take care about it (see atomic long)
+* query methods are called concurrently  (and with execute) - so you have to take care about it (that is why there is atomiclong)
+ (method getPlanetsSummary() (in code) is in fact **improper** because it works on map that should only be used inside execute()  - it is so because it is only debug method)
 
 
 
