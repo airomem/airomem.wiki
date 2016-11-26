@@ -10,7 +10,9 @@ You can try  very simple persistence framework now. It is called [Airomem-direct
 You only need 2 Annotations - and there is no **API**. No **EntityManager** ...etc - just objects from Your domain that will be stored.
 
 # Read more
-[Sample](https://github.com/jarekratajski/airomem/wiki/Chat-Sample)
+[Quick start](https://github.com/airomem/airomem/wiki/Quickstart-Galakpizza-sample)
+
+[Sample (old)](https://github.com/jarekratajski/airomem/wiki/Chat-Sample)
 
 [FAQ](https://github.com/jarekratajski/airomem/wiki/FAQ)
 
