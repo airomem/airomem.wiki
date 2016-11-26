@@ -1,7 +1,7 @@
 # Code
 You may take a look at project:
 https://github.com/airomem/galakpizza/tree/quickie/galakpizza_n
-This code was presented during Devoxx 2016.
+This code was presented during Devoxx 2016. (video:https://www.youtube.com/watch?v=n_NXUk6POgY)
 This is galactic pizza delivery - where every alien can order a pizza.
 
 # Step 1 Prepare domain
@@ -10,17 +10,20 @@ Create some kind of root object (Root Agregate) that contains a state of your sy
 https://github.com/airomem/galakpizza/blob/quickie/galakpizza_n/src/main/java/galakpizza/GalakPizzaCore.java
 
 In this case it ould start like this:
-`public class GalakPizzaCore implements GalakPizzaService, Serializable {
+`
+public class GalakPizzaCore implements GalakPizzaService, Serializable {
     private static final long serialVersionUID = 1L;
     private final HashMap<String, PlanetOrders> orders = new HashMap<>();
-    private AtomicLong ordersTotal = new AtomicLong(0);`
+    private AtomicLong ordersTotal = new AtomicLong(0);
+`
 
 The most important field is **orders** HashMap which contains orders for each planet.
 
 # Step 2 - implement Business
 Implement business methods.
 In sample there were defined in interface:
-`public interface GalakPizzaService  {
+`
+public interface GalakPizzaService  {
     void placeOrder(String planet, Variant variant, Size size);
 
     List<Order> takeOrdersFromBestPlanet();
@@ -28,16 +31,19 @@ In sample there were defined in interface:
     long countStandingOrders();
 
     Collection<PlanetSummary> getPlanetsSummary();
-}`
+}
+`
 
-So for instance **placeOrder **is implemented in GalakPizzaCore like this:
-`  final Order order = new Order(planet, variant, size);
+For instance **placeOrder **is implemented in GalakPizzaCore like this:
+`
+  final Order order = new Order(planet, variant, size);
         assignOrderToPlanet(order);
-        ordersTotal.incrementAndGet();`
+        ordersTotal.incrementAndGet();
+`
 
 # Step 3  make it persistent
 There are  various possibilities - but one is simple wrap GalakPizzaCore.
-SO lets implement it one again - in new class:
+Let's implement it one again - in new class:
 `
 public class GalakPizza implements GalakPizzaService {
     final Persistent<GalakPizzaCore> controller;
@@ -46,7 +52,8 @@ public class GalakPizza implements GalakPizzaService {
 
     public GalakPizza() {
         controller = Persistent.loadOptional(storeFolder, () -> new GalakPizzaCore());
-    }`
+    }
+`
 
 As  you see we have selected a folder which will contain stored events.
 
@@ -67,7 +74,7 @@ And which is a simple query:
         return controller.query(c -> c.countStandingOrders());
     }
 
-  
+ 
     public Collection<PlanetSummary> getPlanetsSummary() {
         return controller.query(c -> c.getPlanetsSummary());
     }
