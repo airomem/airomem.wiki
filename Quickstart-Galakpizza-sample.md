@@ -9,12 +9,12 @@ Create some kind of root object (Root Agregate) that contains a state of your sy
 
 https://github.com/airomem/galakpizza/blob/quickie/galakpizza_n/src/main/java/galakpizza/GalakPizzaCore.java
 
-In this case it ould start like this:
+In this case it would start like this:
 `
-    public class GalakPizzaCore implements GalakPizzaService, Serializable {
-     private static final long serialVersionUID = 1L;
-     private final HashMap<String, PlanetOrders> orders = new HashMap<>();
-     private AtomicLong ordersTotal = new AtomicLong(0);
+     public class GalakPizzaCore implements GalakPizzaService, Serializable {
+      private static final long serialVersionUID = 1L;
+      private final HashMap<String, PlanetOrders> orders = new HashMap<>();
+      private AtomicLong ordersTotal = new AtomicLong(0);
 `
 
 The most important field is **orders** HashMap which contains orders for each planet.
@@ -91,8 +91,19 @@ Whenever you restart the system all methods that go through controller.execute o
 
 
 
+# Things to remember
+
+* make Root object serializable - als do not forget putting  private static final long serialVersionUID = 1L; //it helps
+* execute (() -> ... ) it looks great with lambdas - but just before going to production replace it with full classes  (lambda serialization in java is a toy not a solution)
+* execute methods are called sequentially (one at a time) - so you do not need synchronization there (hashmap is not synchronized)
+* query methods are called concurrently  (and with execute) - so you have to take care about it (see atomic long)
 
 
+
+# What to read
+Prevayler
+Serialization in java
+Concurrency
 
 
 
