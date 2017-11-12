@@ -8,7 +8,7 @@ Just write a system as it was in the RAM - manipulate objects - and the the rest
   @Persistent
   public class BankResource {
 
-  @PersistentObject
+    @PersistentObject
     private Bank bank;
   }
 ```
