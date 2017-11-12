@@ -1,4 +1,4 @@
-#Implemented
+# Implemented
 * [Sample](https://github.com/jarekratajski/airomem/wiki/Chat-Sample)
 * RuntimeWriteCheck
 * Sequence
@@ -8,11 +8,11 @@
 * CommandWithQuery
 * SimpleSystem
 
-#In progress
+# In progress
 * Safe build
 * Airomem-direct - invisible persistence
 
-#Planned
+# Planned
 * Data browser
 * Batch Update
 * Replication
@@ -21,7 +21,7 @@
 
 
 
-#Maybe in the future
+# Maybe in the future
 * JTA integration
 * ImmutableSystem
 
