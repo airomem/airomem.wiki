@@ -1,15 +1,15 @@
 Take a look airomem-chatsample. This is simple chat system (web based) build on airomem. Besides this is JEE7 project.
 ## Domain
 Domain consists of three classes:
-- [Chat](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/data/Chat.java), 
-- [Message](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/data/Message.java), 
+- [Chat](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/data/Chat.java) 
+- [Message](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/data/Message.java)
 - [Author](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/data/Chat.java)
 
 
 ## How do we controll the domain?
 See [ChatControllerImpl](https://github.com/jarekratajski/airomem/blob/master/airomem-chatsample/airomem-chatsample-data/src/main/java/pl/setblack/airomem/chatsample/execute/ChatControllerImpl.java).
 
-```
+```java
 @ApplicationScoped
 public class ChatControllerImpl implements ChatController {
 
@@ -33,23 +33,23 @@ public class ChatControllerImpl implements ChatController {
     }
 }
 ```
-* In *initController* persistence is initialized (_controller_ object is like _PersistenceContext_ in JEE),
-* In *getRecentMessages* last messages are queried to display them in a Page.
-* In *addMessage*  new message ( from web) is stored,
-```
+* In `initController` persistence is initialized (_controller_ object is like _PersistenceContext_ in JEE),
+* In `getRecentMessages` last messages are queried to display them in a Page.
+* In `addMessage` a new message (from web) is stored,
+```java
 (chat, ctx) -> {
-            chat.getDataObject().addMessage(nick, message, LocalDateTime.ofInstant(ctx.time, ZoneId.systemDefault()));
-        }
+    chat.getDataObject().addMessage(nick, message, LocalDateTime.ofInstant(ctx.time, ZoneId.systemDefault()));
+}
 ```
-This is the lmbda that changes domain states and this lambda is preserved (in so called _Journal_).
+This is the lambda that changes domain states and this lambda is preserved (in so-called _Journal_).
 
-In case system goes down unexpectedly  _Journal_ Lambdas are restored and reapplied to model. Thats is why... last argument of *addMessages* which should be current date
-looks so (instead of *LocalDateTime.now()*;). This one of few things to remember.
+In case the system goes down unexpectedly  _Journal_ Lambdas are restored and reapplied to model. That's is why... the last argument of `addMessages` which should be current date
+looks so (instead of `LocalDateTime.now()`). This one of few things to remember.
 
 
 ## So how does Chat class look like?
 ... it is just java object.
-```
+```java
 public class Chat implements ChatView, Serializable {
 
     private CopyOnWriteArrayList<Message> messages;
